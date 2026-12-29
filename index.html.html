@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les aliments - Francés 6.º de Primaria</title>
+    <!-- Cargamos Tailwind CSS para un diseño limpio y adaptable -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente amigable y legible para niños y niñas -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+        /* Animación suave para el cambio de tarjetas y mensajes */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+        /* Efecto de botón con relieve */
+        .btn-option {
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+        }
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-option:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Contenedor principal -->
+    <main class="w-full max-w-2xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-white overflow-hidden animate-pop">
+        
+        <!-- Cabecera colorida -->
+        <header class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white p-6 text-center relative">
+            <div class="text-4xl mb-1">🥐 🍎 🧀</div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-wide drop-shadow-sm">
+                Les aliments
+            </h1>
+            <p class="text-sky-100 text-base sm:text-lg mt-1 font-medium">
+                Vocabulaire de français • Niveau A1 (6.º de Primaria)
+            </p>
+        </header>
+
+        <!-- Área de contenido dinámico -->
+        <section class="p-6 sm:p-8">
+
+            <!-- Pantalla del cuestionario -->
+            <div id="quiz-screen">
+                <!-- Barra de progreso y contador -->
+                <div class="flex items-center justify-between mb-3 text-slate-600 font-semibold text-base sm:text-lg">
+                    <span id="question-counter">Pregunta 1 de 5</span>
+                    <span id="score-badge" class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-300">
+                        Puntos: 0
+                    </span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3.5 mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+
+                <!-- Tarjeta del alimento -->
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-6 text-center mb-6">
+                    <p class="text-slate-600 text-lg sm:text-xl font-medium mb-2">
+                        Comment dit-on en français ?
+                    </p>
+                    <div id="food-emoji" class="text-7xl sm:text-8xl my-3 select-none drop-shadow-sm">
+                        🍎
+                    </div>
+                    <h2 id="food-spanish" class="text-2xl sm:text-3xl font-bold text-indigo-700">
+                        La manzana
+                    </h2>
+                </div>
+
+                <!-- Opciones de respuesta -->
+                <div id="options-container" class="grid grid-cols-1 gap-3 sm:gap-4 mb-5">
+                    <!-- Los botones se generan dinámicamente con JavaScript -->
+                </div>
+
+                <!-- Mensaje de retroalimentación inmediata -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 text-center text-lg font-semibold mb-5 animate-pop border-2">
+                    <!-- Texto dinámico -->
+                </div>
+
+                <!-- Botón para pasar a la siguiente pregunta -->
+                <div class="flex justify-center">
+                    <button id="next-btn" class="hidden w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xl px-8 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105 active:scale-95">
+                        Siguiente pregunta ➜
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pantalla de resultados finales -->
+            <div id="result-screen" class="hidden text-center py-4 animate-pop">
+                <div id="result-emoji" class="text-7xl mb-4">🎉</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-indigo-700 mb-2">
+                    ¡Actividad completada!
+                </h2>
+                <p id="result-message" class="text-xl text-slate-600 font-medium mb-6">
+                    Très bien !
+                </p>
+
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-6 mb-8 inline-block w-full max-w-sm">
+                    <p class="text-slate-600 text-lg font-medium mb-1">Tu puntuación final:</p>
+                    <p id="final-score" class="text-5xl font-bold text-amber-600">
+                        5 / 5
+                    </p>
+                </div>
+
+                <div>
+                    <button id="restart-btn" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 active:scale-95">
+                        🔄 Volver a empezar
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Pie de página discreto -->
+        <footer class="bg-slate-50 border-t border-slate-100 py-3 px-6 text-center text-slate-400 text-sm">
+            Actividad interactiva de francés • «Les aliments»
+        </footer>
+    </main>
+
+    <script>
+        // Banco de 5 preguntas de opción múltiple (nivel A1)
+        const questions = [
+            {
+                spanish: "La manzana",
+                emoji: "🍎",
+                options: ["La pomme", "La banane", "La fraise"],
+                correctIndex: 0
+            },
+            {
+                spanish: "El queso",
+                emoji: "🧀",
+                options: ["Le pain", "Le fromage", "Le lait"],
+                correctIndex: 1
+            },
+            {
+                spanish: "El pan",
+                emoji: "🥖",
+                options: ["L'œuf", "Le poulet", "Le pain"],
+                correctIndex: 2
+            },
+            {
+                spanish: "La leche",
+                emoji: "🥛",
+                options: ["L'eau", "Le lait", "Le jus d'orange"],
+                correctIndex: 1
+            },
+            {
+                spanish: "La zanahoria",
+                emoji: "🥕",
+                options: ["La carotte", "La tomate", "La pomme de terre"],
+                correctIndex: 0
+            }
+        ];
+
+        // Variables de estado del juego
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        // Referencias a los elementos del DOM
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const questionCounter = document.getElementById("question-counter");
+        const scoreBadge = document.getElementById("score-badge");
+        const progressBar = document.getElementById("progress-bar");
+        const foodEmoji = document.getElementById("food-emoji");
+        const foodSpanish = document.getElementById("food-spanish");
+        const optionsContainer = document.getElementById("options-container");
+        const feedbackBox = document.getElementById("feedback-box");
+        const nextBtn = document.getElementById("next-btn");
+        const resultEmoji = document.getElementById("result-emoji");
+        const resultMessage = document.getElementById("result-message");
+        const finalScore = document.getElementById("final-score");
+        const restartBtn = document.getElementById("restart-btn");
+
+        /**
+         * Carga y muestra la pregunta actual en la interfaz.
+         */
+        function loadQuestion() {
+            answered = false;
+            const currentQ = questions[currentQuestionIndex];
+
+            // Actualizar contador, barra de progreso y contenido
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            foodEmoji.textContent = currentQ.emoji;
+            foodSpanish.textContent = currentQ.spanish;
+
+            // Ocultar mensaje de feedback y botón siguiente
+            feedbackBox.classList.add("hidden");
+            feedbackBox.className = "hidden rounded-2xl p-4 text-center text-lg font-semibold mb-5 animate-pop border-2";
+            nextBtn.classList.add("hidden");
+
+            // Generar botones de opciones
+            optionsContainer.innerHTML = "";
+            currentQ.options.forEach((optionText, index) => {
+                const button = document.createElement("button");
+                button.textContent = optionText;
+                button.className = "btn-option w-full bg-white hover:bg-indigo-50 text-slate-800 font-bold text-xl sm:text-2xl py-4 px-6 rounded-2xl border-2 border-slate-200 cursor-pointer";
+                button.addEventListener("click", () => selectAnswer(index, button));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        /**
+         * Gestiona la selección de una respuesta por parte del alumnado.
+         * @param {number} selectedIndex - Índice de la opción elegida.
+         * @param {HTMLButtonElement} selectedButton - Botón pulsado.
+         */
+        function selectAnswer(selectedIndex, selectedButton) {
+            if (answered) return; // Evitar múltiples clics en la misma pregunta
+            answered = true;
+
+            const currentQ = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.correctIndex;
+            const allButtons = optionsContainer.querySelectorAll("button");
+
+            // Deshabilitar todos los botones para evitar cambios
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove("hover:bg-indigo-50", "cursor-pointer");
+                btn.classList.add("cursor-default");
+
+                // Resaltar siempre la respuesta correcta
+                if (idx === currentQ.correctIndex) {
+                    btn.classList.remove("bg-white", "border-slate-200", "text-slate-800");
+                    btn.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900");
+                }
+            });
+
+            // Mostrar feedback inmediato según si acertó o no
+            feedbackBox.classList.remove("hidden");
+            if (isCorrect) {
+                score++;
+                scoreBadge.textContent = `Puntos: ${score}`;
+                feedbackBox.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-800");
+                feedbackBox.textContent = `✅ ¡Correcto! Très bien ! Se dice «${currentQ.options[currentQ.correctIndex]}».`;
+            } else {
+                selectedButton.classList.remove("bg-white", "border-slate-200", "text-slate-800");
+                selectedButton.classList.add("bg-rose-100", "border-rose-500", "text-rose-900");
+                feedbackBox.classList.add("bg-rose-50", "border-rose-400", "text-rose-800");
+                feedbackBox.textContent = `❌ ¡Incorrecto! La respuesta correcta es «${currentQ.options[currentQ.correctIndex]}».`;
+            }
+
+            // Actualizar texto del botón siguiente en la última pregunta
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.textContent = "Ver mi puntuación 🏆";
+            } else {
+                nextBtn.textContent = "Siguiente pregunta ➜";
+            }
+            nextBtn.classList.remove("hidden");
+        }
+
+        /**
+         * Muestra la pantalla final con la puntuación y un mensaje motivador.
+         */
+        function showResults() {
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            finalScore.textContent = `${score} / ${questions.length}`;
+
+            if (score === questions.length) {
+                resultEmoji.textContent = "🏆";
+                resultMessage.textContent = "Félicitations ! ¡Puntuación perfecta, dominas este vocabulario!";
+            } else if (score >= 3) {
+                resultEmoji.textContent = "🌟";
+                resultMessage.textContent = "Très bien ! ¡Buen trabajo, sigue practicando así!";
+            } else {
+                resultEmoji.textContent = "💪";
+                resultMessage.textContent = "Courage ! ¡Inténtalo de nuevo para mejorar tu puntuación!";
+            }
+        }
+
+        /**
+         * Reinicia la actividad desde el principio.
+         */
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreBadge.textContent = "Puntos: 0";
+            resultScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            loadQuestion();
+        }
+
+        // Eventos de los botones de navegación
+        nextBtn.addEventListener("click", () => {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        restartBtn.addEventListener("click", restartQuiz);
+
+        // Iniciar la actividad al cargar la página
+        window.onload = function () {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
